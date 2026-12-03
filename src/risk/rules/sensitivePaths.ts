@@ -15,7 +15,7 @@ export function scanSensitivePaths(files: ChangedFile[], config: PathRuleConfig)
         rule: "sensitivePaths",
         severity: config.severity,
         file: file.path,
-        reason: `Touches security-sensitive code (matches ${pattern})`,
+        reason: `Touches security-sensitive code (matches \`${pattern}\`)`,
       });
     }
   }
