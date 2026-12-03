@@ -16,6 +16,7 @@ describe("loadConfig", () => {
       privateKey: "line1\nline2",
       anthropicApiKey: undefined,
       llmModel: "claude-haiku-5-5",
+      llmProvider: "anthropic",
     });
   });
 
@@ -33,5 +34,14 @@ describe("loadConfig", () => {
     const config = loadConfig({ ...base, ANTHROPIC_API_KEY: "", LLM_MODEL: "" });
     expect(config.anthropicApiKey).toBeUndefined();
     expect(config.llmModel).toBe("claude-haiku-5-5");
+  });
+
+  it("accepts LLM_PROVIDER=mock and treats empty as the default", () => {
+    expect(loadConfig({ ...base, LLM_PROVIDER: "mock" }).llmProvider).toBe("mock");
+    expect(loadConfig({ ...base, LLM_PROVIDER: "" }).llmProvider).toBe("anthropic");
+  });
+
+  it("rejects an unknown LLM_PROVIDER instead of silently disabling summaries", () => {
+    expect(() => loadConfig({ ...base, LLM_PROVIDER: "mok" })).toThrow("LLM_PROVIDER");
   });
 });
